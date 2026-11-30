@@ -1,4 +1,5 @@
 services:
+
   postgres-db:
     image: postgres:16-alpine
     restart: unless-stopped
@@ -17,6 +18,7 @@ services:
     networks:
       - electrotrack-network
 
+
   asistencias-service:
     build:
       context: ./asistencias-service
@@ -32,6 +34,7 @@ services:
         condition: service_healthy
     networks:
       - electrotrack-network
+
 
   trabajos-service:
     build:
@@ -49,8 +52,27 @@ services:
     networks:
       - electrotrack-network
 
+
+  usuarios-service:
+    build:
+      context: ./usuarios-service
+    restart: unless-stopped
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD:?Configura DB_PASSWORD en el archivo .env}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/electrotrack_usuarios
+      SPRING_DATASOURCE_USERNAME: postgres
+    ports:
+      - "8083:8083"
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - electrotrack-network
+
+
 volumes:
   electrotrack_postgres_data:
+
 
 networks:
   electrotrack-network:

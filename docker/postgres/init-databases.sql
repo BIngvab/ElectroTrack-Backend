@@ -1,0 +1,3 @@
+CREATE DATABASE electrotrack_asistencias;
+CREATE DATABASE electrotrack_trabajos;
+CREATE DATABASE electrotrack_usuarios;
