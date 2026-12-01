@@ -226,6 +226,28 @@ Las evidencias de cobertura, ejecución de Docker y pruebas funcionales se encue
 - [Cobertura de trabajos (94 %)](evidencias/cobertura-trabajos-94.png)
 - [Cobertura de usuarios (96 %)](evidencias/cobertura-usuarios-96.png)
 
+### Pruebas de seguridad
+
+Se verificó el control de acceso del microservicio de usuarios mediante Postman, comprobando las restricciones de autenticación y autorización según el rol del usuario.
+
+- Acceso sin autenticación: 401 Unauthorized.
+- Acceso con rol trabajador: 403 Forbidden.
+- Acceso con rol administrador: 200 OK.
+- Registro de usuario: 201 Created.
+- Aprobación de usuario: 200 OK.
+- Inicio de sesión posterior a la aprobación: 200 OK.
+- Exclusión de contraseñas en las respuestas JSON.
+
+### Persistencia de datos
+
+Se verificó el almacenamiento de usuarios en PostgreSQL dentro del contenedor Docker.
+
+Las pruebas permitieron comprobar la persistencia de los registros y los diferentes estados de las cuentas: PENDIENTE, ACTIVO y RECHAZADO.
+
+### Integración con Android
+
+Se realizaron pruebas funcionales desde un dispositivo Android físico, verificando el registro de usuarios, la aprobación y rechazo de solicitudes, el inicio de sesión, la asignación de trabajos y la actualización de sus estados.
+
 ## Seguridad
 
 - Las contraseñas de base de datos se gestionan mediante variables de entorno.
